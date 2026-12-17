@@ -8,8 +8,8 @@ pipeline {
 
     environment {
         // CHANGE THESE TWO
-        IMAGE_NAME = 'YOUR_DOCKERHUB_USERNAME/second-ia'
-        REPO_URL   = 'https://github.com/YOUR_USER/Second-ia.git'
+        IMAGE_NAME = 'sujan06481/second-ia'
+        REPO_URL   = 'https://github.com/SujanShekar/Second-ia.git'
         IMAGE_TAG  = "${BUILD_NUMBER}"
     }
 
