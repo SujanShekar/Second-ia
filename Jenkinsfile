@@ -7,7 +7,6 @@ pipeline {
     }
 
     environment {
-        // CHANGE THESE TWO
         IMAGE_NAME = 'sujan06481/second-ia'
         REPO_URL   = 'https://github.com/SujanShekar/Second-ia.git'
         IMAGE_TAG  = "${BUILD_NUMBER}"
@@ -17,7 +16,6 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main', url: "${REPO_URL}"
-                // private repo? add:  credentialsId: 'github-creds'
             }
         }
 
@@ -38,7 +36,7 @@ pipeline {
                 stage('SonarQube') {
                     steps {
                         withSonarQubeEnv('SonarQube') {
-                            bat 'mvn sonar:sonar -Dsonar.projectKey=Second-ia -Dsonar.projectName=Second-ia'
+                            bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar -Dsonar.projectKey=Second-ia -Dsonar.projectName=Second-ia'
                         }
                         timeout(time: 5, unit: 'MINUTES') {
                             waitForQualityGate abortPipeline: true
