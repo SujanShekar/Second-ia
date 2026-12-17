@@ -2,14 +2,14 @@ pipeline {
     agent any
 
     tools {
-        jdk 'jdk17'
-        maven 'maven3'
+        jdk 'JDK17'
+        maven 'Maven3'
     }
 
     environment {
         // CHANGE THESE TWO
-        IMAGE_NAME = 'sujan06481/second-ia'
-        REPO_URL   = 'https://github.com/SujanShekar/Second-ia.git'
+        IMAGE_NAME = 'YOUR_DOCKERHUB_USERNAME/second-ia'
+        REPO_URL   = 'https://github.com/YOUR_USER/Second-ia.git'
         IMAGE_TAG  = "${BUILD_NUMBER}"
     }
 
