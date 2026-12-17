@@ -37,7 +37,7 @@ pipeline {
 
                 stage('SonarQube') {
                     steps {
-                        withSonarQubeEnv('sonarqube') {
+                        withSonarQubeEnv('SonarQube') {
                             bat 'mvn sonar:sonar -Dsonar.projectKey=Second-ia -Dsonar.projectName=Second-ia'
                         }
                         timeout(time: 5, unit: 'MINUTES') {
